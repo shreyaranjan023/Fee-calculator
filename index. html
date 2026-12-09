@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fee Calculator</title>
+</head>
+<body>
+<h2>Tuition Fee Calculator</h2>
+
+Monthly Fee: <input type="number" id="fee"><br><br>
+Months: <input type="number" id="months"><br><br>
+Sibling Discount %: <input type="number" id="discount"><br><br>
+Admission Fee: <input type="number" id="admission"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+<p id="result"></p>
+<p id="error" style="color:red"></p>
+
+<script>
+function calculate() {
+  const fee = Number(document.getElementById('fee').value);
+  const months = Number(document.getElementById('months').value);
+  const discount = Number(document.getElementById('discount').value);
+  const admission = Number(document.getElementById('admission').value);
+
+  if (!fee || !months || !admission) {
+    document.getElementById('error').textContent = "Please fill all fields";
+    document.getElementById('result').textContent = "";
+    return;
+  }
+  if (months < 1 || months > 24) {
+    document.getElementById('error').textContent = "Months 1 to 24 ke beech me hona chahiye";
+    return;
+  }
+  if (discount < 0 || discount > 100) {
+    document.getElementById('error').textContent = "Discount 0 to 100 ke beech me hona chahiye";
+    return;
+  }
+
+  document.getElementById('error').textContent = "";
+  const total = fee * months * (1 - discount/100) + admission;
+  document.getElementById('result').textContent = "Total: ₹" + Math.round(total).toLocaleString('en-IN');
+}
+</script>
+</body>
+</html>
